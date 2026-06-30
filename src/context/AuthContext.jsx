@@ -26,7 +26,9 @@ export function AuthProvider({ children }) {
 
   function register(name, email, password) {
     const exists = MOCK_USERS.find(u => u.email === email);
-    if (exists) return { success: false, error: 'An account with that email already exists.' };
+    if (exists) {
+      return { success: false, error: 'An account with that email already exists.' };
+    }
     const newUser = { id: Date.now(), name, email, role: 'user' };
     setUser(newUser);
     return { success: true };

@@ -22,12 +22,22 @@ export default function LoginPage() {
 
     if (mode === 'login') {
       const result = login(email, password);
-      if (result.success) { navigate('/'); return; }
+      if (result.success) {
+        navigate('/');
+        return;
+      }
       setError(result.error);
     } else {
-      if (!name.trim()) { setError('Please enter your name.'); setLoading(false); return; }
+      if (!name.trim()) {
+        setError('Please enter your name.');
+        setLoading(false);
+        return;
+      }
       const result = register(name, email, password);
-      if (result.success) { navigate('/'); return; }
+      if (result.success) {
+        navigate('/');
+        return;
+      }
       setError(result.error);
     }
     setLoading(false);

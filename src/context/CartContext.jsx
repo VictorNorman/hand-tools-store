@@ -20,7 +20,10 @@ export function CartProvider({ children }) {
   }
 
   function updateQty(productId, qty) {
-    if (qty <= 0) { removeFromCart(productId); return; }
+    if (qty <= 0) {
+      removeFromCart(productId);
+      return;
+    }
     setItems(prev => prev.map(i => i.id === productId ? { ...i, qty } : i));
   }
 

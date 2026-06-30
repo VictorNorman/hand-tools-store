@@ -24,10 +24,15 @@ export default function ShopPage() {
     return matchCat && matchQuery && matchPrice;
   });
 
-  if (sortBy === 'price-asc') filtered = [...filtered].sort((a, b) => a.price - b.price);
-  else if (sortBy === 'price-desc') filtered = [...filtered].sort((a, b) => b.price - a.price);
-  else if (sortBy === 'rating') filtered = [...filtered].sort((a, b) => b.rating - a.rating);
-  else if (sortBy === 'reviews') filtered = [...filtered].sort((a, b) => b.reviews - a.reviews);
+  if (sortBy === 'price-asc') {
+    filtered = [...filtered].sort((a, b) => a.price - b.price);
+  } else if (sortBy === 'price-desc') {
+    filtered = [...filtered].sort((a, b) => b.price - a.price);
+  } else if (sortBy === 'rating') {
+    filtered = [...filtered].sort((a, b) => b.rating - a.rating);
+  } else if (sortBy === 'reviews') {
+    filtered = [...filtered].sort((a, b) => b.reviews - a.reviews);
+  }
 
   return (
     <div className="shop-page">

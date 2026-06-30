@@ -13,7 +13,14 @@ export default function ProductDetailPage() {
   const [added, setAdded] = useState(false);
 
   const product = products.find(p => p.id === Number(id));
-  if (!product) return <div className="not-found"><h2>Product not found.</h2><Link to="/shop" className="btn btn-primary">Back to Shop</Link></div>;
+  if (!product) {
+    return (
+      <div className="not-found">
+        <h2>Product not found.</h2>
+        <Link to="/shop" className="btn btn-primary">Back to Shop</Link>
+      </div>
+    );
+  }
 
   const related = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
 
