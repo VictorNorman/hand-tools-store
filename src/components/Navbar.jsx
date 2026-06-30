@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ShoppingCart, User, Menu, X, Wrench, LogOut, ChevronDown } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import ThemeToggle from './ThemeToggle';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -33,6 +34,7 @@ export default function Navbar() {
         </div>
 
         <div className="nav-actions">
+          <ThemeToggle />
           <Link to="/cart" className="cart-btn">
             <ShoppingCart size={22} />
             {totalItems > 0 && <span className="cart-badge">{totalItems}</span>}
