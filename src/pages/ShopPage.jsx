@@ -17,6 +17,13 @@ export default function ShopPage() {
     setSearchParams(cat === 'all' ? {} : { cat });
   }
 
+  function clearFilters() {
+    setQuery('');
+    setSortBy('default');
+    setMaxPrice(200);
+    setCategory('all');
+  }
+
   let filtered = products.filter(p => {
     const matchCat = activeCat === 'all' || p.category === activeCat;
     const matchQuery = query === '' || p.name.toLowerCase().includes(query.toLowerCase()) || p.shortDesc.toLowerCase().includes(query.toLowerCase());
@@ -78,7 +85,7 @@ export default function ShopPage() {
             <div className="price-range-labels"><span>$10</span><span>$200</span></div>
           </div>
 
-          <button className="btn btn-outline btn-sm" onClick={() => { setQuery(''); setSortBy('default'); setMaxPrice(200); setCategory('all'); }}>
+          <button className="btn btn-outline btn-sm" onClick={clearFilters}>
             Clear Filters
           </button>
         </aside>
@@ -119,7 +126,7 @@ export default function ShopPage() {
           ) : (
             <div className="empty-state">
               <p>No products match your filters.</p>
-              <button className="btn btn-primary" onClick={() => { setQuery(''); setMaxPrice(200); setCategory('all'); }}>
+              <button className="btn btn-primary" onClick={clearFilters}>
                 Clear Filters
               </button>
             </div>
